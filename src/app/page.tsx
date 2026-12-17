@@ -93,13 +93,13 @@ export default function HomePage() {
               OpenInvento
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600 sm:text-xl">
-              OpenInvento is a flexible, self-hosted inventory manager for the things you want to keep track of. Organize items, scan codes, and share inventories with your people.
+              OpenInvento is a self-hosted inventory management solution for the things you want to keep track of. Organize household items, supplies, tools, equipment, and collections. Scan QR codes and barcodes, and share inventories with your people.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <a href="#how-it-works" className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-700 px-6 py-3.5 text-base font-semibold text-white shadow-lg">
                 Get started <ArrowRightIcon className="h-5 w-5" />
               </a>
-              <a href="#features" className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3.5 text-base font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50">
+              <a href="https://openinvento.github.io/docs/docs/intro" className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3.5 text-base font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50">
                 Open documentation
               </a>
             </div>
@@ -172,7 +172,7 @@ export default function HomePage() {
 
       <section className="border-y border-indigo-900/20 bg-blue-800 py-16 text-white sm:py-20">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center">
-          <div className="max-w-2xl"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-300">Open source · Self-hosted</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Take control of your inventory.</h2><p className="mt-3 text-indigo-100/80">Explore the code and see the setup</p></div>
+          <div className="max-w-2xl"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-300">Self-hosted</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Take control of your inventory.</h2><p className="mt-3 text-indigo-100/80">Explore the code and see the setup</p></div>
           <a href={repositoryUrl} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-indigo-950 transition hover:bg-indigo-100">Explore the project <ArrowRightIcon className="h-5 w-5" /></a>
         </div>
       </section>
