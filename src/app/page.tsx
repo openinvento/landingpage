@@ -4,6 +4,7 @@ import {
   CheckIcon,
   CubeIcon,
   LockClosedIcon,
+  PhotoIcon,
   QrCodeIcon,
   ServerStackIcon,
   Squares2X2Icon,
@@ -12,6 +13,13 @@ import {
 import Link from "next/link";
 
 const repositoryUrl = "https://github.com/openinvento/openinvento";
+const screenshotBase = "https://raw.githubusercontent.com/openinvento/openinvento/main/assets/screenshots";
+const screenshots = [
+  { src: `${screenshotBase}/start_screen.png`, alt: "OpenInvento inventory dashboard with a summary of tracked items", title: "A clear overview", description: "See your inventory at a glance and find your way to the places and items you manage." },
+  { src: `${screenshotBase}/areas_screen.png`, alt: "OpenInvento areas overview for organizing storage locations", title: "Organize by place", description: "Group items into areas so you can keep track of where things belong." },
+  { src: `${screenshotBase}/areadetail_screen.png`, alt: "OpenInvento area details showing items in a storage location", title: "Know what is where", description: "Open an area to browse its contents and keep related things together." },
+  { src: `${screenshotBase}/article_screen.png`, alt: "OpenInvento item details with inventory information", title: "Keep useful item details", description: "Record the information you need to identify and manage individual items." },
+];
 
 const features = [
   {
@@ -30,7 +38,7 @@ const features = [
   },
   {
     icon: CubeIcon,
-    title: "Track what matters to you",
+    title: "Keep track of items and places",
     description:
       "Keep the articles you care about together in one inventory, from everyday supplies to equipment and collections.",
     className: "bg-amber-50 text-amber-700",
@@ -56,6 +64,12 @@ const features = [
       "Multi-user support and shared inventories help households and teams stay on the same page.",
     className: "bg-indigo-50 text-indigo-700",
   },
+  {
+    icon: PhotoIcon,
+    title: "Add images and attachments",
+    description: "Keep helpful photos and files alongside inventory records, so details are easier to recognize later.",
+    className: "bg-cyan-50 text-cyan-700",
+  },
 ];
 
 export default function HomePage() {
@@ -69,7 +83,8 @@ export default function HomePage() {
           </a>
           <nav aria-label="Main navigation" className="hidden items-center gap-8 text-sm font-medium text-slate-600 md:flex">
             <a className="transition" href="#features">Features</a>
-            <a className="transition" href="#how-it-works">Get started</a>
+            <a className="transition" href="#screenshots">Screenshots</a>
+            <a className="transition" href="#setup">Get started</a>
             <a className="transition" href="#faq">FAQ</a>
             <a className="transition" href="https://openinvento.github.io/docs/docs/intro">Documentation</a>
           </nav>
@@ -86,18 +101,18 @@ export default function HomePage() {
       </header>
 
       <section id="home" className="relative isolate">
-        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-indigo-100/80 via-white to-white" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-b from-slate-50 to-white" />
         <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 pb-20 pt-16 sm:px-8 sm:pb-28 sm:pt-24 lg:grid-cols-[0.92fr_1.08fr] lg:gap-10 lg:pt-28">
-          <div className="max-w-2xl">
-            <h1 className="mt-7 text-5xl font-bold leading-[1.06] tracking-tight text-slate-950 sm:text-6xl lg:text-[4.25rem]">
+          <div className="hero-copy max-w-2xl">
+            <h1 className="text-5xl font-bold leading-[1.06] tracking-tight text-slate-950 sm:text-6xl lg:text-[4.25rem]">
               OpenInvento
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-slate-600 sm:text-xl">
-              OpenInvento is a self-hosted inventory management solution for the things you want to keep track of. Organize household items, supplies, tools, equipment, and collections. Scan QR codes and barcodes, and share inventories with your people.
+              OpenInvento is a self-hosted inventory manager for homes, workshops, and small and medium-sized businesses. Organize stock, supplies, tools, and equipment by area, record useful details, scan QR codes and barcodes, and share inventories with your team.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a href="#how-it-works" className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-700 px-6 py-3.5 text-base font-semibold text-white shadow-lg">
-                Get started <ArrowRightIcon className="h-5 w-5" />
+              <a href="#screenshots" className="inline-flex items-center justify-center gap-2 rounded-full bg-blue-700 px-6 py-3.5 text-base font-semibold text-white shadow-lg transition hover:-translate-y-0.5 hover:bg-blue-800 hover:shadow-xl">
+                See the app <ArrowRightIcon className="h-5 w-5" />
               </a>
               <a href="https://openinvento.github.io/docs/docs/intro" className="inline-flex items-center justify-center rounded-full border border-slate-300 bg-white px-6 py-3.5 text-base font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50">
                 Open documentation
@@ -110,28 +125,27 @@ export default function HomePage() {
             </div>
           </div>
 
-          <figure className="relative mx-auto w-full max-w-[820px] lg:ml-auto">
-            <div aria-hidden="true" className="absolute -inset-8 rounded-[3rem]  blur-2xl" />
-            <img
-              src="https://raw.githubusercontent.com/openinvento/openinvento/main/assets/screenshots/start_screen.png"
-              alt="OpenInvento inventory dashboard"
-              className="relative block w-full rounded-2xl border border-slate-200 bg-white shadow-md shadow-indigo-900/10"
-            />
-            <figcaption className="relative mt-3 text-center text-xs text-slate-500">OpenInvento · Inventory overview</figcaption>
+          <figure className="hero-preview relative mx-auto w-full max-w-[820px] lg:ml-auto">
+            <div aria-hidden="true" className="absolute inset-4 rounded-[2rem] bg-slate-200/60 blur-2xl" />
+            <div className="relative rounded-[1.4rem] border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10 sm:p-3">
+              <div className="flex items-center gap-1.5 border-b border-slate-100 px-3 pb-3"><span className="h-2.5 w-2.5 rounded-full bg-rose-300"/><span className="h-2.5 w-2.5 rounded-full bg-amber-300"/><span className="h-2.5 w-2.5 rounded-full bg-emerald-300"/><span className="ml-3 text-xs text-slate-400">OpenInvento · Inventory</span></div>
+              <img src={screenshots[0].src} alt={screenshots[0].alt} fetchPriority="high" className="block w-full rounded-b-xl" />
+            </div>
+            <figcaption className="relative mt-3 text-center text-xs text-slate-500">OpenInvento inventory overview</figcaption>
           </figure>
         </div>
       </section>
 
-      <section id="features" className="scroll-mt-24 border-y border-slate-100 bg-slate-50/70 py-6 sm:py-12">
+      <section id="features" className="scroll-mt-24 border-y border-slate-100 bg-slate-50/70 py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-5 sm:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">Made for real life</p>
-            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">An inventory that works your way</h2>
-            <p className="mt-4 text-lg leading-7 text-slate-600">Simple to run, flexible to use, and ready to share with the people who need it.</p>
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-blue-600">Made for everyday things</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">A place for all the details</h2>
+            <p className="mt-4 text-lg leading-7 text-slate-600">From household storage to supplies, tools, and equipment at a small or medium-sized business, OpenInvento helps make inventory easier to understand and maintain.</p>
           </div>
           <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {features.map(({ icon: Icon, title, description, className }) => (
-              <article key={title} className="rounded-2xl border border-slate-200/80 bg-white p-7  hover:shadow-slate-200/60">
+              <article key={title} className="feature-card rounded-2xl border border-slate-200/80 bg-white p-7 transition duration-300 hover:-translate-y-1 hover:border-indigo-200 hover:shadow-xl hover:shadow-indigo-950/5">
                 <span className={`flex h-12 w-12 items-center justify-center rounded-xl ${className}`}><Icon className="h-6 w-6" /></span>
                 <h3 className="mt-5 text-lg font-bold tracking-tight">{title}</h3>
                 <p className="mt-2 text-sm leading-6 text-slate-600">{description}</p>
@@ -141,7 +155,32 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section id="how-it-works" className="scroll-mt-24 py-20 sm:py-28">
+      <section id="screenshots" className="scroll-mt-24 py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-5 sm:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-indigo-600">A look around</p>
+            <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">See how OpenInvento looks</h2>
+            <p className="mt-4 text-lg leading-7 text-slate-600">Browse real screens from the app, from the inventory overview to individual areas and item details.</p>
+          </div>
+          <div className="mt-12 grid gap-6 sm:grid-cols-2">
+            {screenshots.slice(1).map((shot, index) => <figure key={shot.src} className={`screenshot-card group overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-sm transition duration-500 hover:-translate-y-1 hover:shadow-xl ${index === 0 ? "sm:col-span-2" : ""}`}>
+              <div className="overflow-hidden rounded-xl bg-slate-50"><img src={shot.src} alt={shot.alt} loading="lazy" className="block h-full w-full object-cover transition duration-700 group-hover:scale-[1.025]" /></div>
+              <figcaption className="px-4 pb-4 pt-4"><h3 className="font-semibold text-slate-900">{shot.title}</h3><p className="mt-1 text-sm leading-6 text-slate-600">{shot.description}</p></figcaption>
+            </figure>)}
+          </div>
+          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+            {[{src:`${screenshotBase}/start_mobile_screen.png`,alt:"OpenInvento inventory dashboard on a mobile screen",label:"Inventory overview on mobile"},{src:`${screenshotBase}/areas_mobile_screen.png`,alt:"OpenInvento storage areas list on a mobile screen",label:"Browse areas on mobile"}].map((shot) => <figure key={shot.src} className="group overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 p-3 transition duration-300 hover:shadow-lg"><img src={shot.src} alt={shot.alt} loading="lazy" className="mx-auto max-h-[34rem] rounded-xl object-contain transition duration-500 group-hover:scale-[1.015]"/><figcaption className="pt-3 text-center text-sm font-medium text-slate-600">{shot.label}</figcaption></figure>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="border-y border-slate-100 bg-indigo-50/60 py-16 sm:py-20">
+        <div className="mx-auto grid max-w-7xl gap-10 px-5 sm:px-8 md:grid-cols-3">
+          {[{n:"01",title:"Create areas",body:"Start with rooms, shelves, storerooms, work areas, or any places that make sense to you."},{n:"02",title:"Add your items",body:"Record supplies, tools, equipment, and other items along with useful details and images."},{n:"03",title:"Find and share",body:"Browse, scan codes, or share an inventory with people in your household or team."}].map((step)=><article key={step.n} className="step-card"><span className="text-sm font-bold tracking-widest text-indigo-500">{step.n}</span><h2 className="mt-4 text-xl font-bold text-slate-900">{step.title}</h2><p className="mt-2 leading-7 text-slate-600">{step.body}</p></article>)}
+        </div>
+      </section>
+
+      <section id="setup" className="scroll-mt-24 py-20 sm:py-28">
         <div className="mx-auto grid max-w-7xl gap-12 px-5 sm:px-8 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.18em] text-indigo-600">Your server, your setup</p>
@@ -172,8 +211,8 @@ export default function HomePage() {
 
       <section className="border-y border-indigo-900/20 bg-blue-800 py-16 text-white sm:py-20">
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-5 sm:px-8 md:flex-row md:items-center">
-          <div className="max-w-2xl"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-300">Self-hosted</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Take control of your inventory.</h2><p className="mt-3 text-indigo-100/80">Explore the code and see the setup</p></div>
-          <a href={repositoryUrl} target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-indigo-950 transition hover:bg-indigo-100">Explore the project <ArrowRightIcon className="h-5 w-5" /></a>
+          <div className="max-w-2xl"><p className="text-sm font-semibold uppercase tracking-[0.18em] text-indigo-300">Self-hosted setup</p><h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">Interested in trying OpenInvento?</h2><p className="mt-3 text-indigo-100/80">Read the setup guide and see what you need to run it on your own server.</p></div>
+          <a href="https://openinvento.github.io/docs/docs/intro" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3.5 font-semibold text-indigo-950 transition hover:-translate-y-0.5 hover:bg-indigo-100">Read the documentation <ArrowRightIcon className="h-5 w-5" /></a>
         </div>
       </section>
 
